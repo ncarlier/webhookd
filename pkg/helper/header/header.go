@@ -68,30 +68,29 @@ type AcceptSpec struct {
 
 // ParseAccept parses Accept* headers.
 func ParseAccept(header http.Header, key string) (specs []AcceptSpec) {
-loop:
 	for _, s := range header[key] {
 		for {
 			var spec AcceptSpec
 			spec.Value, s = expectTokenSlash(s)
 			if spec.Value == "" {
-				continue loop
+				break
 			}
 			spec.Q = 1.0
 			s = skipSpace(s)
 			if strings.HasPrefix(s, ";") {
 				s = skipSpace(s[1:])
 				if !strings.HasPrefix(s, "q=") {
-					continue loop
+					break
 				}
 				spec.Q, s = expectQuality(s[2:])
 				if spec.Q < 0.0 {
-					continue loop
+					break
 				}
 			}
 			specs = append(specs, spec)
 			s = skipSpace(s)
 			if !strings.HasPrefix(s, ",") {
-				continue loop
+				break
 			}
 			s = skipSpace(s[1:])
 		}
@@ -122,7 +121,7 @@ func expectTokenSlash(s string) (token, rest string) {
 
 func expectQuality(s string) (q float64, rest string) {
 	switch {
-	case len(s) == 0:
+	case s == "":
 		return -1, ""
 	case s[0] == '0':
 		q = 0

@@ -33,7 +33,7 @@ var defaultReplayCache = &replayCache{
 	seen: make(map[string]time.Time),
 }
 
-func (c *replayCache) checkAndAdd(sig string, expiry time.Time, now time.Time) bool {
+func (c *replayCache) checkAndAdd(sig string, expiry, now time.Time) bool {
 	c.Lock()
 	defer c.Unlock()
 
