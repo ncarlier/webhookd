@@ -211,10 +211,10 @@ In scenarios where authentication is handled by an upstream reverse proxy or API
 Set the allowed upstream headers using `WHD_ALLOWED_UPSTREAM_HEADERS` (or `--allowed-upstream-headers`). By default this is `Accept,Content-Type,Content-Length,User-Agent,X-Forwarded-For`.
 You can set `*` which forwards all HTTP headers to the webhook scripts.
 
-For instance, to accept authentication from an upstream proxy using the `x-webauthn-user` header:
+For instance, to accept authentication from an upstream proxy using the `x-webauth-user` header:
 
 ```bash
-export WHD_ALLOWED_UPSTREAM_HEADERS="x-webauthn-user,content-type,user-agent"
+export WHD_ALLOWED_UPSTREAM_HEADERS="x-webauth-user,content-type,user-agent"
 ```
 
 ##### Signature Verification (Integrity)

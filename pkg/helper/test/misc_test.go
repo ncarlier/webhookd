@@ -57,6 +57,30 @@ func TestFilterHeaders(t *testing.T) {
 			allowedHeaders: []string{},
 			expected:       http.Header{},
 		},
+		{
+			name: "filter forbidden proxy and hook headers even when allow all",
+			headers: http.Header{
+				"X-Foo":      []string{"bar"},
+				"Proxy":      []string{"http://attacker:3128"},
+				"Http-Proxy": []string{"http://attacker:3128"},
+				"Hook-Name":  []string{"evil"},
+			},
+			allowedHeaders: []string{"*"},
+			expected: http.Header{
+				"X-Foo": []string{"bar"},
+			},
+		},
+		{
+			name: "filter forbidden proxy header when explicitly allowed",
+			headers: http.Header{
+				"X-Foo":      []string{"bar"},
+				"Http-Proxy": []string{"http://attacker:3128"},
+			},
+			allowedHeaders: []string{"X-Foo", "Http-Proxy"},
+			expected: http.Header{
+				"X-Foo": []string{"bar"},
+			},
+		},
 	}
 
 	for _, tc := range testCases {

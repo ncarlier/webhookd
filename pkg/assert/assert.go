@@ -66,3 +66,13 @@ func True(t *testing.T, expression bool, message string) {
 		t.Fatalf("%s : %v", message, expression)
 	}
 }
+
+// False assert that an expression is false
+func False(t *testing.T, expression bool, message string) {
+	if message == "" {
+		message = "Expression is not false"
+	}
+	if expression {
+		t.Fatalf("%s : %v", message, expression)
+	}
+}

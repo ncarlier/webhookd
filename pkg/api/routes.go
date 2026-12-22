@@ -40,6 +40,9 @@ func buildMiddlewares(conf *config.Config) middleware.Middlewares {
 
 	if authenticator != nil {
 		middlewares = middlewares.UseAfter(middleware.AuthN(authenticator))
+		if !helper.ContainsFold(conf.AllowedUpstreamHeaders, middleware.UpstreamAuthHeader) {
+			conf.AllowedUpstreamHeaders = append(conf.AllowedUpstreamHeaders, middleware.UpstreamAuthHeader)
+		}
 	} else if helper.ContainsFold(conf.AllowedUpstreamHeaders, middleware.UpstreamAuthHeader) {
 		slog.Info("using upstream authentication", "header", middleware.UpstreamAuthHeader)
 	}

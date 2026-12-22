@@ -131,7 +131,7 @@ func triggerWebhook(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	params := HTTPParamsToShellVars(r.Form)
+	params := HTTPParamsToShellVars(FilterQueryParams(r.Form))
 
 	filteredHeaders := header.FilterHeaders(r.Header, allowedUpstreamHeaders)
 	params = append(params, HTTPParamsToShellVars(filteredHeaders)...)
